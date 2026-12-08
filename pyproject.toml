@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-tools"
+version = "0.1.1"
+description = "Standalone Python CLI tools for code analysis, structural editing and LLM context extraction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "Lukas Geiger" }]
+keywords = [
+    "code-tools",
+    "python",
+    "code-analysis",
+    "llm-tools",
+    "developer-tools",
+    "pycutter",
+    "structural-editing",
+    "zero-egress",
+    "offline-tools",
+    "ast-analysis",
+    "static-analysis",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/13upto200/code-tools"
+Repository = "https://github.com/13upto200/code-tools"
+Documentation = "https://github.com/13upto200/code-tools#readme"
+Issues = "https://github.com/13upto200/code-tools/issues"
+Changelog = "https://github.com/13upto200/code-tools/blob/main/CHANGELOG.md"
+Security = "https://github.com/13upto200/code-tools/blob/main/SECURITY.md"
+Organization = "https://github.com/13upto200"
+
+[project.optional-dependencies]
+fixes = ["ftfy>=6.2.0", "emoji>=2.10.0"]
+test = ["pytest>=7.4.0", "tomli>=2; python_version < '3.11'"]
+dev = [
+    "pytest>=7.4.0",
+    "tomli>=2; python_version < '3.11'",
+    "ftfy>=6.2.0",
+    "emoji>=2.10.0",
+]
+
+[project.scripts]
+code-tools = "code_tools.cli:main"
+code-tools-analyzer = "code_tools.cli:code_analyzer_main"
+code-tools-generator = "code_tools.cli:code_generator_main"
+code-tools-import-diagnose = "code_tools.cli:import_diagnose_main"
+code-tools-import-organizer = "code_tools.cli:import_organizer_main"
+code-tools-indent-checker = "code_tools.cli:indent_checker_main"
+code-tools-method-analyzer = "code_tools.cli:method_analyzer_main"
+code-tools-pycutter = "code_tools.cli:pycutter_main"
+code-tools-python-cli-editor = "code_tools.cli:python_cli_editor_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["code_tools*"]
+
+[tool.pytest.ini_options]
+pythonpath = "."
+testpaths = ["tests"]
+addopts = "-ra -v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # line too long
+    "E402",  # module level import not at top of file
+    "W291",  # trailing whitespace in docstrings/markdown templates
+    "W293",  # whitespace on blank lines inside string templates
+]

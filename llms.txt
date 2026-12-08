@@ -1,0 +1,33 @@
+# code-tools
+
+> Standalone, zero-egress Python CLI tools and library for AST analysis, structural editing, and LLM context extraction.
+
+## Summary
+
+`code-tools` provides offline, standard-library-only Python developer utilities for AST inspection, monolithic code slicing (`pycutter`), isolated subprocess import diagnostics, indentation validation, code generation, and structural AST mutations with base-hash safety.
+
+## System Context & Boundary
+
+- **Repository:** `https://github.com/13upto200/code-tools`
+- **Role of this Package:** Standalone offline pure-Python CLI and importable library without Node.js or external runtime dependencies.
+- **Runtime Dependencies:** 0 required external dependencies (100% Python Standard Library `>=3.10`).
+- **Privacy & Security:** Zero-egress, 100% offline, unprivileged `RunAsInvoker` operation.
+
+## Tool Catalog
+
+1. `code-analyzer` (`code_analyzer.py`): AST structure metrics, function/class hierarchies, import listings, syntax error detection.
+2. `method-analyzer` (`method_analyzer.py`): Missing/unused definitions, signal callbacks, attributes before `__init__`, typos.
+3. `python-cli-editor` (`python_cli_editor.py`): Structural AST editing (insert, delete, change-line, AST merge) with base-hash verification and non-destructive `--test` modes.
+4. `pycutter` (`pycutter.py`): Monolith slicer extracting classes and companion helper context into discrete files.
+5. `import-organizer` (`import_organizer.py`): Deterministic contiguous import header sorting preserving docstrings and scoped imports.
+6. `import-diagnose` (`import_diagnose.py`): Subprocess-isolated module import runner and circular dependency cycle analyzer.
+7. `indent-checker` (`indent_checker.py`): Multiline header and block indentation validator.
+8. `code-generator` (`code_generator.py`): Code templates for functions, classes, dataclasses, CLIs, and unit tests with falsey default retention.
+
+## Documentation & References
+
+- Full English documentation: `README.md`
+- German documentation: `README_de.md`
+- Level 1 SBOM: `THIRD_PARTY_LICENSES.md`
+- Security policy & boundaries: `SECURITY.md`
+- Changelog: `CHANGELOG.md`

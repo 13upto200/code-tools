@@ -1,0 +1,65 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+
+# Multi-host sync conflicts and system files
+*-conflict-*
+*.sync-temp-*
+* (kopie)*
+* (copy)*
+Thumbs.db
+desktop.ini
+
+# Multi-agent coordination locks
+LOCK
+LOCK.*
+*.lock
+LOCK*.txt
+LOCK-CACHE*
+LOCK.permissions.json
+
+# Local agent workspaces and scratch caches
+.gemini/
+.antigravity/
+.cursor/
+.claude/
+.copilot/
+
+# Local secrets, credentials and private config
+.env
+.env.*
+!.env.example
+!.env.sample
+.npmrc
+.pypirc
+credentials.json
+token.json
+secrets.json
+*secret*.json
+*credential*.json
+*token*.json
+*recovery*codes*.txt
+*.pem
+*.key
+*.cert
+*.crt
+
+# Local data and tool outputs
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup_*.py
+*.edit.py
+*.test.py
+out/

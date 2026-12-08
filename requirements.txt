@@ -1,0 +1,3 @@
+# No required third-party dependencies.
+# Optional after-edit text fixes: see requirements-optional.txt or install .[fixes].
+

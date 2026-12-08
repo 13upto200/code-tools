@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap');
+
+      .title {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+      }
+      .subtitle {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+      }
+      .badge-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .pill-text {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 0.5px;
+      }
+      .mono-code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+      }
+    </style>
+
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="50%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+
+    <radialGradient id="glow-cyan" cx="250" cy="170" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1e36" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#061224" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="glow-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Background -->
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.2"/>
+  <circle cx="250" cy="170" r="260" fill="url(#glow-cyan)"/>
+
+  <!-- Subtle Background Grid -->
+  <g opacity="0.12">
+    <line x1="50" y1="60" x2="450" y2="60" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="50" y1="120" x2="450" y2="120" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="50" y1="180" x2="450" y2="180" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="50" y1="240" x2="450" y2="240" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="50" y1="300" x2="450" y2="300" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+
+    <line x1="110" y1="30" x2="110" y2="310" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="190" y1="30" x2="190" y2="310" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="270" y1="30" x2="270" y2="310" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+    <line x1="350" y1="30" x2="350" y2="310" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 8"/>
+  </g>
+
+  <!-- Left Visual Area: AST Terminal Card -->
+  <g transform="translate(85, 55)">
+    <!-- Backdrop Card -->
+    <rect x="0" y="0" width="340" height="230" rx="16" fill="url(#card-grad)" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="0" y="0" width="340" height="230" rx="16" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
+
+    <!-- Terminal Title Bar -->
+    <rect x="0" y="0" width="340" height="36" rx="16" fill="#07172b" opacity="0.8"/>
+    <circle cx="20" cy="18" r="4.5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="34" cy="18" r="4.5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="48" cy="18" r="4.5" fill="#10b981" opacity="0.85"/>
+    <text x="68" y="22" class="mono-code" fill="#94a3b8">PYTHON_AST :: ZERO_EGRESS</text>
+
+    <!-- Top Status Badge -->
+    <rect x="245" y="8" width="85" height="20" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="287" y="22" class="mono-code" fill="#34d399" font-weight="700" text-anchor="middle">0 DEPS · OK</text>
+
+    <!-- Code & AST Tree Display -->
+    <text x="18" y="62" class="mono-code" fill="#64748b">&gt; ast.parse(source) &amp; base_hash</text>
+    <text x="18" y="82" class="mono-code" fill="#38bdf8">Module</text>
+    <text x="68" y="82" class="mono-code" fill="#94a3b8">(body=[ClassDef, FuncDef])</text>
+
+    <text x="18" y="104" class="mono-code" fill="#818cf8">├── ClassDef: </text>
+    <text x="110" y="104" class="mono-code" fill="#f1f5f9" font-weight="700">CodeMutator</text>
+
+    <text x="18" y="124" class="mono-code" fill="#64748b">│   ├── base_hash: </text>
+    <text x="130" y="124" class="mono-code" fill="#fbbf24">sha256(7f2a..)</text>
+
+    <text x="18" y="144" class="mono-code" fill="#818cf8">│   └── FuncDef: </text>
+    <text x="108" y="144" class="mono-code" fill="#34d399">atomic_merge()</text>
+
+    <text x="18" y="166" class="mono-code" fill="#f43f5e">└── [pycutter] </text>
+    <text x="115" y="166" class="mono-code" fill="#94a3b8">monolith.py → 3 slices</text>
+
+    <!-- Bottom Readout Bar -->
+    <line x1="15" y1="188" x2="325" y2="188" stroke="#1e3a5f" stroke-width="1"/>
+    <g transform="translate(18, 198)">
+      <rect x="0" y="0" width="88" height="20" rx="4" fill="#0c233c" stroke="#0284c7" stroke-width="1"/>
+      <text x="44" y="14" class="mono-code" fill="#38bdf8" text-anchor="middle">AST MUTATE</text>
+
+      <rect x="96" y="0" width="98" height="20" rx="4" fill="#13221d" stroke="#059669" stroke-width="1"/>
+      <text x="145" y="14" class="mono-code" fill="#34d399" text-anchor="middle">PYCUTTER OK</text>
+
+      <rect x="202" y="0" width="105" height="20" rx="4" fill="#1f1636" stroke="#8b5cf6" stroke-width="1"/>
+      <text x="254" y="14" class="mono-code" fill="#c4b5fd" text-anchor="middle">SUBPROC ISOL</text>
+    </g>
+  </g>
+
+  <!-- Glowing Vertical Divider -->
+  <line x1="470" y1="50" x2="470" y2="290" stroke="url(#glow-line)" stroke-width="1.5"/>
+
+  <!-- Right Typography & Branding Area -->
+  <g transform="translate(505, 0)">
+    <!-- Top Ecosystem Badge -->
+    <g transform="translate(0, 50)">
+      <rect width="215" height="26" rx="6" fill="#0c233c" stroke="#38bdf8" stroke-width="1"/>
+      <text x="107" y="17" text-anchor="middle" class="badge-text" fill="#38bdf8">13UPTO200 · DEV TOOLCHAIN</text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="0" y="132" class="title" font-size="46" fill="url(#title-grad)">code-tools</text>
+
+    <!-- Subtitles -->
+    <text x="0" y="174" class="subtitle" font-size="18" fill="#f1f5f9">Zero-Egress Python AST Analysis &amp; Structural Code Engine</text>
+    <text x="0" y="200" class="subtitle" font-size="13.5" fill="#94a3b8">Standalone Python CLI · pycutter Token Slicing · Cryptographic Base-Hash AST Mutation · 0 Dependencies</text>
+
+    <!-- Feature Badges / Pills -->
+    <g transform="translate(0, 234)">
+      <g transform="translate(0, 0)">
+        <rect width="155" height="34" rx="8" fill="#071b2d" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="77" y="21" text-anchor="middle" class="pill-text" fill="#bae6fd">🛡️ Zero-Egress</text>
+      </g>
+      <g transform="translate(165, 0)">
+        <rect width="170" height="34" rx="8" fill="#151736" stroke="#6366f1" stroke-width="1.5"/>
+        <text x="85" y="21" text-anchor="middle" class="pill-text" fill="#c7d2fe">⚡ AST Mutations</text>
+      </g>
+      <g transform="translate(345, 0)">
+        <rect width="165" height="34" rx="8" fill="#062322" stroke="#059669" stroke-width="1.5"/>
+        <text x="82" y="21" text-anchor="middle" class="pill-text" fill="#a7f3d0">✂️ pycutter Slicing</text>
+      </g>
+      <g transform="translate(520, 0)">
+        <rect width="150" height="34" rx="8" fill="#201a08" stroke="#d97706" stroke-width="1.5"/>
+        <text x="75" y="21" text-anchor="middle" class="pill-text" fill="#fde68a">🤖 llms.txt Ready</text>
+      </g>
+    </g>
+  </g>
+</svg>
