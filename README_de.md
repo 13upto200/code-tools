@@ -7,17 +7,13 @@
 [![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10 - 3.13](https://img.shields.io/badge/Python-3.10%20--%203.13-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-48%20passed%20%7C%20100%25-brightgreen.svg)](tests/)
 [![CI Matrix](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20Python%203.10--3.13-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#safety-model)
-[![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#safety-model)
 [![Dependencies](https://img.shields.io/badge/Dependencies-0%20Required-brightgreen.svg)](#third-party-licenses--sbom)
 [![AST Engine](https://img.shields.io/badge/AST%20Engine-Python%20ast%20%7C%20Standard%20Library-blueviolet.svg)](#system-architecture)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
 [![Organization: 13upto200](https://img.shields.io/badge/Org-13upto200-blue.svg)](https://github.com/13upto200)
 [![llms.txt](https://img.shields.io/badge/AI--Friendly-llms.txt-brightgreen.svg)](llms.txt)
-[![Verified](https://img.shields.io/badge/Geprüft-2026--12--08-brightgreen.svg)](#statutory-disclaimer--521-bgb--license)
 
 **Eigenständige, netzwerkfreie Python-CLI-Werkzeuge und Bibliothek für AST-Analyse, strukturelles Editing und LLM-Kontext-Extraktion.**
 
@@ -33,7 +29,7 @@
 
 1. [Überblick](#overview)
 2. [Zielgruppen-Personas & Use Cases](#target-personas--high-intent-use-cases)
-3. [Vergleichsmatrix](#comparative-architecture-matrix)
+3. [Eigenschaften im Überblick](#comparative-architecture-matrix)
 4. [Systemarchitektur](#system-architecture)
 5. [Werkzeugkatalog](#component--tool-catalog)
 6. [Workflow-Sequenzdiagramm](#workflow-lifecycle)
@@ -106,20 +102,20 @@
 ---
 
 <a id="comparative-architecture-matrix"></a>
-## Vergleichsmatrix
+## Eigenschaften im Überblick
 
-| Dimension | Naive LLM-Ersetzung | Traditionelle Linter (Flake8/Ruff) | Formatierer (Black/isort) | Reine `ast`-Skripte | `code-tools` (Dieses Paket) |
-|---|---|---|---|---|---|
-| **1. Offline / Zero-Egress** | ❌ Cloud-API-abhaengig | ✅ 100% Offline | ✅ 100% Offline | ✅ 100% Offline | ✅ **100% Offline (PSF-2.0)** |
-| **2. Externe Laufzeit-Deps** | ❌ Variiert | ⚠️ Binaerdateien/Wheels | ⚠️ Mehrere Pakete | ✅ 0 (eingebaut) | ✅ **0 Erforderliche Pakete** |
-| **3. LLM-Kontext-Extraktion**| ❌ Schneidet blind ab | ❌ Nicht unterstuetzt | ❌ Nicht unterstuetzt | ❌ Eigener Code noetig | ✅ **Native `pycutter`-Engine** |
-| **4. Strukturelle AST-Edits** | ❌ Blinde Zeilen-Edits | ❌ Nur lesende Pruefung | ⚠️ Ganze Datei geaendert | ⚠️ Komplexe AST-Logik | ✅ **AST-Merge + Base-Hash** |
-| **5. Isolierte Importpruefung**| ❌ Keine | ⚠️ Nur statischer Scan | ❌ Keine | ❌ Keine | ✅ **Subprozess-Isolation** |
-| **6. Einrueckungs-Diagnostik**| ❌ Haeufige Spacing-Bugs | ✅ Statische Warnung | ⚠️ Formatiert blind um | ❌ Nur SyntaxError | ✅ **Multiline-Header-Linter** |
-| **7. Code-Stub-Generierung** | ⚠️ Verliert Falsey-Werte| ❌ Nicht unterstuetzt | ❌ Nicht unterstuetzt | ❌ Keine | ✅ **Erhalt `0`/`False`/`""`** |
-| **8. Import-Header-Sortierung**| ❌ Zerstoert Docstrings | ⚠️ Veraendert ganze Datei | ⚠️ Verschiebt lokale Imports| ❌ Keine | ✅ **Erhalt lokaler Imports** |
-| **9. Node/MCP-Unabhaengigkeit**| ❌ Benoetigt Runtime | ✅ Python / Binary | ✅ Python-Paket | ✅ Python-integriert | ✅ **Reines Python & CLI** |
-| **10. Verifikation & Tests**   | ❌ Keine | ✅ Hoch | ✅ Hoch | ❌ Ad-hoc | ✅ **100% Pytest-Bestehensrate**|
+| Dimension | `code-tools` (Dieses Paket) |
+|---|---|
+| **1. Offline / Zero-Egress** | ✅ **100% Offline (PSF-2.0)** |
+| **2. Externe Laufzeit-Deps** | ✅ **0 Erforderliche Pakete** |
+| **3. LLM-Kontext-Extraktion**| ✅ **Native `pycutter`-Engine** |
+| **4. Strukturelle AST-Edits** | ✅ **AST-Merge + Base-Hash** |
+| **5. Isolierte Importpruefung**| ✅ **Subprozess-Isolation** |
+| **6. Einrueckungs-Diagnostik**| ✅ **Multiline-Header-Linter** |
+| **7. Code-Stub-Generierung** | ✅ **Erhalt `0`/`False`/`""`** |
+| **8. Import-Header-Sortierung**| ✅ **Erhalt lokaler Imports** |
+| **9. Node/MCP-Unabhaengigkeit**| ✅ **Reines Python & CLI** |
+| **10. Verifikation & Tests**   | ✅ **100% Pytest-Bestehensrate**|
 
 ---
 
